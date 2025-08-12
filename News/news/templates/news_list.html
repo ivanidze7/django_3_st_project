@@ -1,0 +1,24 @@
+{% extends 'default.html' %}
+{% load custom_filters %}
+
+{% block title %}
+News
+{% endblock %}
+
+{% block content %}
+    <h1>All News ({{ news_count }})</h1>
+    <hr>
+    {% if news %}
+        <ul>
+            {% for post in news %}
+                <li>
+                    <h3><a href="{{ post.get_absolute_url }}">{{ post.title|censor }}</a></h3>
+                    <p>{{ post.created_at|date:"d.m.Y" }}</p>
+                    <p>{{ post.text|truncatewords:20|censor }}</p>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <h2>No news available</h2>
+    {% endif %}
+{% endblock %}
